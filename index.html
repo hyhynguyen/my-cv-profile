@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV & Portfolio Cá Nhân Chuyên Nghiệp</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Tối ưu hóa định dạng in ấn để xuất file PDF CV chuẩn A4 */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 12pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-full-width {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-two-col {
+                display: grid !important;
+                grid-template-columns: 1fr 2fr !important;
+                gap: 20px !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            /* Đảm bảo màu sắc hiển thị tốt khi in */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+        
+        /* Hiệu ứng gõ chữ (Typing effect) mượt mà */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Định dạng các trường có thể chỉnh sửa trực tiếp */
+        [contenteditable="true"] {
+            outline: 2px dashed #0ea5e9;
+            padding: 2px 4px;
+            border-radius: 4px;
+            background-color: rgba(14, 165, 233, 0.05);
+            transition: all 0.2s ease;
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px solid #0284c7;
+            background-color: rgba(14, 165, 233, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-primary-500 selection:text-white">
+
+    <!-- Khung thông báo tùy chỉnh (Thay thế alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 transition-colors duration-300 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                    C
+                </span>
+                <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-primary-500 to-indigo-600 bg-clip-text text-transparent" data-cv-key="header-brand">
+                    Nguyen Phuc Huy
+                </span>
+            </div>
+            
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#about" class="text-slate-600 hover:text-primary-500 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Giới thiệu</a>
+                <a href="#skills" class="text-slate-600 hover:text-primary-500 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Kỹ năng</a>
+                <a href="#experience" class="text-slate-600 hover:text-primary-500 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Kinh nghiệm</a>
+                <a href="#projects" class="text-slate-600 hover:text-primary-500 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Dự án</a>
+                <a href="#contact" class="text-slate-600 hover:text-primary-500 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Liên hệ</a>
+            </div>
+
+            <!-- Công cụ tiện ích (Theme, Edit, Print) -->
+            <div class="flex items-center gap-3">
+                <!-- Xuất PDF -->
+                <button onclick="exportToPDF()" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1 text-sm font-medium transition-all" title="Xuất file PDF để in">
+                    <i class="fa-solid fa-file-pdf text-red-500"></i>
+                    <span class="hidden sm:inline">Tải PDF</span>
+                </button>
+
+                <!-- Toggle Theme -->
+                <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-600 dark:text-slate-300">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 flex flex-col gap-3 font-medium transition-all">
+            <a href="#about" onclick="toggleMobileMenu()" class="text-slate-600 dark:text-slate-300">Giới thiệu</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="text-slate-600 dark:text-slate-300">Kỹ năng</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="text-slate-600 dark:text-slate-300">Kinh nghiệm</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="text-slate-600 dark:text-slate-300">Dự án</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-slate-600 dark:text-slate-300">Liên hệ</a>
+        </div>
+    </nav>
+
+    <!-- Hướng dẫn chỉnh sửa khi kích hoạt Edit Mode -->
+    <div id="edit-helper-bar" class="hidden fixed top-16 left-0 right-0 bg-blue-600 text-white py-2 text-center text-xs md:text-sm z-30 flex items-center justify-center gap-4 shadow-md transition-all no-print">
+        <span>💡 Bạn đang ở <strong>Chế độ Sửa</strong>. Nhấp vào bất kỳ đoạn chữ nào có khung xanh để thay đổi nội dung!</span>
+        <button onclick="resetDefaultData()" class="bg-blue-800 hover:bg-blue-900 px-2 py-1 rounded text-xs transition-colors">Khôi phục gốc</button>
+    </div>
+
+    <!-- MAIN WRAPPER FOR PRINT OPTIMIZATION -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 print-full-width">
+
+        <!-- SECTION 1: HERO PORTRAIT -->
+        <section id="hero" class="py-12 md:py-20 flex flex-col-reverse md:flex-row items-center justify-between gap-12 border-b border-slate-200/60 dark:border-slate-800/60">
+            <div class="flex-1 space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 font-semibold text-xs tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Sẵn sàng cho các cơ hội mới
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                    Xin chào, tôi là<br>
+                    <span style="line-height: 1.3; padding-top: 6px;" class="bg-gradient-to-r from-primary-500 via-indigo-500 to-purple-600 bg-clip-text text-transparent font-black block mt-2" data-cv-key="hero-name" contenteditable="false">Nguyễn Phúc Huy</span>
+                </h1>
+                
+                <p class="text-xl sm:text-2xl text-slate-600 dark:text-slate-400 font-medium">
+                    Một <span id="typing-text" class="typing-cursor text-primary-500 dark:text-primary-400 font-semibold">Web Developer</span>
+                </p>
+                
+                <p class="text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto md:mx-0 leading-relaxed" data-cv-key="hero-bio" contenteditable="false">
+                    Tôi là một kỹ sư phần mềm tập trung phát triển các sản phẩm web hiện đại, nhanh, chú trọng trải nghiệm người dùng tuyệt vời và giao diện trực quan sinh động.
+                </p>
+
+                <!-- Các nút hành động chính -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 no-print">
+                    <a href="#contact" class="px-6 py-3 bg-gradient-to-r from-primary-500 to-indigo-600 hover:from-primary-600 hover:to-indigo-700 text-white font-medium rounded-xl shadow-lg shadow-primary-500/20 hover:shadow-primary-500/35 transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Liên hệ ngay
+                    </a>
+                    <a href="#experience" class="px-6 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-medium rounded-xl transition-all flex items-center gap-2">
+                        Tìm hiểu thêm <i class="fa-solid fa-arrow-down-long text-xs"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Ảnh đại diện chuyên nghiệp -->
+            <div class="flex-shrink-0 relative group">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-primary-500 to-indigo-600 blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                <div class="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-white dark:border-slate-900 shadow-xl bg-slate-200 dark:bg-slate-800">
+                    <img id="profile-img" src="Image\image-profile.jpg" alt="Avatar" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/eaeaea/555555?text=A'">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT ME & PERSONAL DETAILS -->
+        <section id="about" class="py-16 border-b border-slate-200/60 dark:border-slate-800/60 print-two-col">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Cột thông tin liên lạc / cá nhân -->
+                <div class="bg-white dark:bg-slate-900/50 p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 shadow-sm print-full-width">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
+                        <i class="fa-solid fa-address-card text-primary-500"></i> Thông tin liên hệ
+                    </h3>
+                    <ul class="space-y-4 text-sm text-slate-600 dark:text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-50 dark:bg-primary-950/50 flex items-center justify-center text-primary-500 text-xs flex-shrink-0 mt-0.5"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-medium">Email</span>
+                                <span data-cv-key="contact-email" contenteditable="false" class="font-medium break-all">nphuy2005@gmail.com</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-50 dark:bg-primary-950/50 flex items-center justify-center text-primary-500 text-xs flex-shrink-0 mt-0.5"><i class="fa-solid fa-phone"></i></span>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-medium">Số điện thoại</span>
+                                <span data-cv-key="contact-phone" contenteditable="false" class="font-medium">+84 90 484 0109</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-50 dark:bg-primary-950/50 flex items-center justify-center text-primary-500 text-xs flex-shrink-0 mt-0.5"><i class="fa-solid fa-location-dot"></i></span>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-medium">Địa điểm</span>
+                                <span data-cv-key="contact-location" contenteditable="false" class="font-medium">TP. Hồ Chí Minh, Việt Nam</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-50 dark:bg-primary-950/50 flex items-center justify-center text-primary-500 text-xs flex-shrink-0 mt-0.5"><i class="fa-brands fa-github"></i></span>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-medium">Github</span>
+                                <span data-cv-key="contact-github" contenteditable="false" class="font-medium">github.com/myname</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột giới thiệu mục tiêu sự nghiệp -->
+                <div class="md:col-span-2 space-y-6">
+                    <h2 class="text-3xl font-bold tracking-tight">Về Bản Thân Tôi</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-lg" data-cv-key="about-para-1" contenteditable="false">
+                        Tôi yêu thích việc giải quyết các thách thức kỹ thuật phức tạp bằng các giải pháp lập trình tinh gọn. Tôi liên tục học hỏi và cập nhật các công nghệ frontend/backend mới nhất như React, Tailwind CSS, Node.js để tạo ra các giải pháp đa nền tảng tối ưu.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed" data-cv-key="about-para-2" contenteditable="false">
+                        Định hướng của tôi trong 2 năm tới là trở thành một Full-stack Developer chuyên nghiệp, có thể quản trị vận hành hệ thống đám mây hiệu quả, đồng thời dẫn dắt một nhóm nhỏ triển khai các sản phẩm đột phá cho thị trường.
+                    </p>
+
+                    <!-- Chỉ số thống kê vui vẻ / thành tựu -->
+                    <div class="grid grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 bg-slate-100 dark:bg-slate-900 rounded-xl text-center">
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-primary-500" data-cv-key="stat-experience" contenteditable="false">3+</span>
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Năm Kinh Nghiệm</span>
+                        </div>
+                        <div class="p-4 bg-slate-100 dark:bg-slate-900 rounded-xl text-center">
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-indigo-500" data-cv-key="stat-projects" contenteditable="false">15+</span>
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Dự Án Hoàn Thành</span>
+                        </div>
+                        <div class="p-4 bg-slate-100 dark:bg-slate-900 rounded-xl text-center">
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-purple-500" data-cv-key="stat-clients" contenteditable="false">10+</span>
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Khách Hàng/Công Ty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SKILLS (KỸ NĂNG) -->
+        <section id="skills" class="py-16 border-b border-slate-200/60 dark:border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold tracking-tight">Kỹ Năng Kỹ Thuật</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2">Dưới đây là các công nghệ tôi sử dụng thành thạo và thường xuyên nhất trong công việc.</p>
+            </div>
+
+            <!-- Grid Kỹ năng chia nhóm chuyên môn -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Nhóm 1: Frontend -->
+                <div class="space-y-6 bg-white dark:bg-slate-900/30 p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/50">
+                    <h3 class="text-xl font-bold flex items-center gap-2 text-indigo-500">
+                        <i class="fa-solid fa-code"></i> Frontend Development
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span data-cv-key="skill-fe-1-name" contenteditable="false">HTML5 / CSS3 / Tailwind CSS</span>
+                                <span data-cv-key="skill-fe-1-val" contenteditable="false" class="skill-value">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-primary-500 to-indigo-500 h-full rounded-full transition-all duration-1000" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span data-cv-key="skill-fe-2-name" contenteditable="false">JavaScript (ES6+)</span>
+                                <span data-cv-key="skill-fe-2-val" contenteditable="false" class="skill-value">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-primary-500 to-indigo-500 h-full rounded-full transition-all duration-1000" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span data-cv-key="skill-fe-3-name" contenteditable="false">ReactJS / NextJS</span>
+                                <span data-cv-key="skill-fe-3-val" contenteditable="false" class="skill-value">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-primary-500 to-indigo-500 h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 2: Backend & Khác -->
+                <div class="space-y-6 bg-white dark:bg-slate-900/30 p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/50">
+                    <h3 class="text-xl font-bold flex items-center gap-2 text-purple-500">
+                        <i class="fa-solid fa-server"></i> Backend & Core Tech
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span data-cv-key="skill-be-1-name" contenteditable="false">NodeJS / Express</span>
+                                <span data-cv-key="skill-be-1-val" contenteditable="false" class="skill-value">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-1000" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span data-cv-key="skill-be-2-name" contenteditable="false">Databases (MongoDB, PostgreSQL)</span>
+                                <span data-cv-key="skill-be-2-val" contenteditable="false" class="skill-value">75%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-1000" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span data-cv-key="skill-be-3-name" contenteditable="false">Git / Docker / AWS</span>
+                                <span data-cv-key="skill-be-3-val" contenteditable="false" class="skill-value">70%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-1000" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EDUCATION & EXPERIENCE (TIMELINE) -->
+        <section id="experience" class="py-16 border-b border-slate-200/60 dark:border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold tracking-tight">Kinh Nghiệm & Học Vấn</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2">Dấu mốc hành trình phát triển bản thân và sự nghiệp của tôi.</p>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Đường trục chạy dọc ở trung tâm (Timeline Line) -->
+                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 via-indigo-500 to-purple-500 transform md:-translate-x-1/2"></div>
+                
+                <div class="space-y-12">
+                    <!-- Dấu mốc 1: Công ty hiện tại -->
+                    <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+                        <!-- Điểm tròn biểu thị -->
+                        <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-primary-500 border-4 border-white dark:border-slate-900 transform -translate-x-1.5 md:-translate-x-2"></div>
+                        
+                        <div class="pl-12 md:pl-0 md:w-[45%] md:text-right">
+                            <span class="inline-block text-xs font-semibold px-2 py-1 rounded bg-primary-100 dark:bg-primary-950/50 text-primary-600 dark:text-primary-400 mb-2" data-cv-key="time-1" contenteditable="false">08/2024 - Hiện Tại</span>
+                            <h3 class="text-xl font-bold" data-cv-key="job-title-1" contenteditable="false">Senior Frontend Engineer</h3>
+                            <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400" data-cv-key="company-1" contenteditable="false">Công Ty Công Nghệ ABC</h4>
+                        </div>
+                        <div class="hidden md:block w-[10%]"></div>
+                        <div class="pl-12 md:pl-0 md:w-[45%] bg-white dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200/40 dark:border-slate-800/40 shadow-sm">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-cv-key="job-desc-1" contenteditable="false">
+                                - Chịu trách nhiệm thiết kế hệ thống UI/UX dự án SaaS lớn.<br>
+                                - Dẫn dắt nhóm 3 frontend developers phát triển ứng dụng di động đa nền tảng bằng React Native.<br>
+                                - Cải thiện tốc độ tải trang ứng dụng hơn 35%.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Dấu mốc 2: Công ty trước đây -->
+                    <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+                        <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-indigo-500 border-4 border-white dark:border-slate-900 transform -translate-x-1.5 md:-translate-x-2"></div>
+                        
+                        <div class="pl-12 md:pl-0 md:w-[45%] md:order-2 md:text-left">
+                            <span class="inline-block text-xs font-semibold px-2 py-1 rounded bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-2" data-cv-key="time-2" contenteditable="false">01/2022 - 07/2024</span>
+                            <h3 class="text-xl font-bold" data-cv-key="job-title-2" contenteditable="false">Web Developer</h3>
+                            <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400" data-cv-key="company-2" contenteditable="false">Giải Pháp Phần Mềm XYZ</h4>
+                        </div>
+                        <div class="hidden md:block w-[10%]"></div>
+                        <div class="pl-12 md:pl-0 md:w-[45%] md:order-1 bg-white dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200/40 dark:border-slate-800/40 shadow-sm">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-cv-key="job-desc-2" contenteditable="false">
+                                - Xây dựng và duy trì hơn 10 trang web thương mại điện tử chất lượng cao dựa trên nền tảng React và Node.js.<br>
+                                - Hợp tác mật thiết với nhóm thiết kế để tạo giao diện responsive mượt mà.<br>
+                                - Triển khai cơ sở dữ liệu MongoDB tối ưu tốc độ truy xuất.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Dấu mốc 3: Học vấn Đại học -->
+                    <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+                        <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-purple-500 border-4 border-white dark:border-slate-900 transform -translate-x-1.5 md:-translate-x-2"></div>
+                        
+                        <div class="pl-12 md:pl-0 md:w-[45%] md:text-right">
+                            <span class="inline-block text-xs font-semibold px-2 py-1 rounded bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 mb-2" data-cv-key="time-3" contenteditable="false">2018 - 2022</span>
+                            <h3 class="text-xl font-bold" data-cv-key="job-title-3" contenteditable="false">Cử Nhân Công Nghệ Thông Tin</h3>
+                            <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400" data-cv-key="company-3" contenteditable="false">Trường Đại Học Bách Khoa</h4>
+                        </div>
+                        <div class="hidden md:block w-[10%]"></div>
+                        <div class="pl-12 md:pl-0 md:w-[45%] bg-white dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200/40 dark:border-slate-800/40 shadow-sm">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-cv-key="job-desc-3" contenteditable="false">
+                                - Chuyên ngành: Kỹ thuật phần mềm.<br>
+                                - GPA tích lũy: 3.5 / 4.0.<br>
+                                - Đạt giải Nhì cuộc thi sáng tạo công nghệ cấp trường năm 2021.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PROJECTS (PORTFOLIO) -->
+        <section id="projects" class="py-16 border-b border-slate-200/60 dark:border-slate-800/60 no-print">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight">Dự Án Nổi Bật</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2">Tuyển tập những dự án tâm huyết nhất mà tôi từng triển khai thành công.</p>
+                </div>
+                
+                <!-- Bộ lọc dự án thông minh -->
+                <div id="project-filters" class="flex flex-wrap gap-2 text-sm">
+                    <button onclick="filterProjects('all')" class="px-3 py-1.5 rounded-lg font-medium bg-primary-500 text-white hover:bg-primary-600 transition-colors cursor-pointer" data-filter="all">Tất cả</button>
+                    <button onclick="filterProjects('fe')" class="px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer" data-filter="fe">Frontend</button>
+                    <button onclick="filterProjects('fullstack')" class="px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer" data-filter="fullstack">Fullstack</button>
+                </div>
+            </div>
+
+            <!-- Grid Dự án -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 transition-all duration-300">
+                <!-- Dự án 1 -->
+                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" data-category="fullstack">
+                    <div class="h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/3b82f6/ffffff?text=E-commerce+Platform" alt="E-commerce Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2 py-1 rounded bg-indigo-500 text-white text-xs font-semibold">Fullstack</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="text-lg font-bold group-hover:text-primary-500 transition-colors" data-cv-key="p1-title" contenteditable="false">Sàn Thương Mại Điện Tử DevShop</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400" data-cv-key="p1-desc" contenteditable="false">Một nền tảng mua sắm đầy đủ tính năng từ giỏ hàng, thanh toán trực tuyến bảo mật, cho tới trang quản trị dành cho nhà cung cấp hàng hóa.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">React</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">Node.js</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 2 -->
+                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" data-category="fe">
+                    <div class="h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/10b981/ffffff?text=Weather+Dashboard" alt="Weather Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2 py-1 rounded bg-teal-500 text-white text-xs font-semibold">Frontend</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="text-lg font-bold group-hover:text-primary-500 transition-colors" data-cv-key="p2-title" contenteditable="false">Ứng Dụng Thời Tiết Weatherly</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400" data-cv-key="p2-desc" contenteditable="false">Trực quan hóa dữ liệu khí hậu thời gian thực, tích hợp bản đồ radar động và gợi ý hoạt động ngoài trời theo chỉ số ô nhiễm không khí.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">Next.js</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">TailwindCSS</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">OpenWeather API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 3 -->
+                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" data-category="fe">
+                    <div class="h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/8b5cf6/ffffff?text=Task+Manager+App" alt="Task Manager" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2 py-1 rounded bg-purple-500 text-white text-xs font-semibold">Frontend</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="text-lg font-bold group-hover:text-primary-500 transition-colors" data-cv-key="p3-title" contenteditable="false">Quản Lý Công Việc TaskFlow</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400" data-cv-key="p3-desc" contenteditable="false">Bảng quản trị Kanban đa chức năng kéo thả cực kỳ mượt mà, hỗ trợ tạo nhóm làm việc, biểu đồ Kanban và tính giờ làm việc Pomodoro.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">React</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">Redux Toolkit</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CONTACT (LIÊN HỆ) -->
+        <section id="contact" class="py-16 no-print">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold tracking-tight">Cùng Hợp Tác Nhé!</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Bạn có ý tưởng dự án độc đáo, đang cần tuyển một nhân sự tâm huyết cho vị trí Web Developer hoặc chỉ đơn giản là muốn trò chuyện trao đổi? Hãy gửi tin nhắn cho tôi ngay bên cạnh nhé!
+                    </p>
+                    
+                    <div class="space-y-3 pt-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-primary-500 w-5 text-center"></i>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">Thời gian phản hồi thông thường: Trong vòng 24 giờ.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-500 w-5 text-center"></i>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">Nhận làm dự án tự do (Freelance) bán thời gian.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form liên hệ tương tác đầy đủ có thông báo gửi thành công -->
+                <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 shadow-sm">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Họ và tên của bạn</label>
+                            <input type="text" id="name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-primary-500 outline-none transition-all dark:text-white" placeholder="Nguyễn Văn B">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Địa chỉ Email</label>
+                            <input type="email" id="email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-primary-500 outline-none transition-all dark:text-white" placeholder="nguyenvanb@gmail.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Lời nhắn của bạn</label>
+                            <textarea id="message" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-primary-500 outline-none transition-all dark:text-white" placeholder="Xin chào, mình đang muốn tìm hiểu về dịch vụ làm web của bạn..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-xl shadow-lg shadow-primary-500/10 hover:shadow-primary-500/20 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Gửi tin nhắn ngay
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-100 dark:bg-slate-900/40 border-t border-slate-200/50 dark:border-slate-800/50 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 space-y-4">
+            <div class="flex items-center justify-center gap-6 text-xl no-print">
+                <a href="#" class="hover:text-primary-500 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-primary-500 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-primary-500 transition-colors"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <p>© 2026 Bản quyền thuộc về <span data-cv-key="footer-name">Nguyễn Phúc Huy</span>. Được kiến tạo dựa trên mẫu CV-Portfolio thông minh.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC FOR THE WEBSITE -->
+    <script>
+        // TRẠNG THÁI TOÀN CỤC (GLOBAL STATE)
+        let isEditMode = false;
+        
+        // Dữ liệu CV mặc định ban đầu
+        const defaultData = {
+            "header-brand": "Nguyen Phuc Huy",
+            "hero-name": "Nguyễn Phúc Huy",
+            "hero-bio": "Tôi là một kỹ sư phần mềm tập trung phát triển các sản phẩm web hiện đại, nhanh, chú trọng trải nghiệm người dùng tuyệt vời và giao diện trực quan sinh động.",
+            "contact-email": "nphuy2005@gmail.com",
+            "contact-phone": "+84 90 484 0109",
+            "contact-location": "TP. Hồ Chí Minh, Việt Nam",
+            "contact-github": "github.com/myname",
+            "about-para-1": "Tôi yêu thích việc giải quyết các thách thức kỹ thuật phức tạp bằng các giải pháp lập trình tinh gọn. Tôi liên tục học hỏi và cập nhật các công nghệ frontend/backend mới nhất như React, Tailwind CSS, Node.js để tạo ra các giải pháp đa nền tảng tối ưu.",
+            "about-para-2": "Định hướng của tôi trong 2 năm tới là trở thành một Full-stack Developer chuyên nghiệp, có thể quản trị vận hành hệ thống đám mây hiệu quả, đồng thời dẫn dắt một nhóm nhỏ triển khai các sản phẩm đột phá cho thị trường.",
+            "stat-experience": "3+",
+            "stat-projects": "15+",
+            "stat-clients": "10+",
+            "skill-fe-1-name": "HTML5 / CSS3 / Tailwind CSS",
+            "skill-fe-1-val": "95%",
+            "skill-fe-2-name": "JavaScript (ES6+)",
+            "skill-fe-2-val": "90%",
+            "skill-fe-3-name": "ReactJS / NextJS",
+            "skill-fe-3-val": "85%",
+            "skill-be-1-name": "NodeJS / Express",
+            "skill-be-1-val": "80%",
+            "skill-be-2-name": "Databases (MongoDB, PostgreSQL)",
+            "skill-be-2-val": "75%",
+            "skill-be-3-name": "Git / Docker / AWS",
+            "skill-be-3-val": "70%",
+            "time-1": "08/2024 - Hiện Tại",
+            "job-title-1": "Senior Frontend Engineer",
+            "company-1": "Công Ty Công Nghệ ABC",
+            "job-desc-1": "- Chịu trách nhiệm thiết kế hệ thống UI/UX dự án SaaS lớn.<br>- Dẫn dắt nhóm 3 frontend developers phát triển ứng dụng di động đa nền tảng bằng React Native.<br>- Cải thiện tốc độ tải trang ứng dụng hơn 35%.",
+            "job-title-2": "Web Developer",
+            "time-2": "01/2022 - 07/2024",
+            "company-2": "Giải Pháp Phần Mềm XYZ",
+            "job-desc-2": "- Xây dựng và duy trì hơn 10 trang web thương mại điện tử chất lượng cao dựa trên nền tảng React và Node.js.<br>- Hợp tác mật thiết với nhóm thiết kế để tạo giao diện responsive mượt mà.<br>- Triển khai cơ sở dữ liệu MongoDB tối ưu tốc độ truy xuất.",
+            "job-title-3": "Cử Nhân Công Nghệ Thông Tin",
+            "time-3": "2018 - 2022",
+            "company-3": "Trường Đại Học Bách Khoa",
+            "job-desc-3": "- Chuyên ngành: Kỹ thuật phần mềm.<br>- GPA tích lũy: 3.5 / 4.0.<br>- Đạt giải Nhì cuộc thi sáng tạo công nghệ cấp trường năm 2021.",
+            "p1-title": "Sàn Thương Mại Điện Tử DevShop",
+            "p1-desc": "Một nền tảng mua sắm đầy đủ tính năng từ giỏ hàng, thanh toán trực tuyến bảo mật, cho tới trang quản trị dành cho nhà cung cấp hàng hóa.",
+            "p2-title": "Ứng Dụng Thời Tiết Weatherly",
+            "p2-desc": "Trực quan hóa dữ liệu khí hậu thời gian thực, tích hợp bản đồ radar động và gợi ý hoạt động ngoài trời theo chỉ số ô nhiễm không khí.",
+            "p3-title": "Quản Lý Công Việc TaskFlow",
+            "p3-desc": "Bảng quản trị Kanban đa chức năng kéo thả cực kỳ mượt mà, hỗ trợ tạo nhóm làm việc, biểu đồ Kanban và tính giờ làm việc Pomodoro."
+        };
+
+        // KHI TRANG WEB TẢI XONG (ONLOAD EVENT)
+        window.onload = function() {
+            // Tải tùy chọn Theme (Dark/Light) đã lưu
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+            }
+
+            // Tải ảnh đại diện đã lưu hoặc dùng mặc định
+            const savedAvatar = localStorage.getItem('profile-img-url');
+            if (savedAvatar) {
+                document.getElementById('profile-img').src = savedAvatar;
+            }
+
+            // Tải dữ liệu nội dung CV đã chỉnh sửa trước đó từ Local Storage
+            loadCVData();
+
+            // Kích hoạt hiệu ứng gõ chữ tiêu đề
+            initTypingEffect();
+        };
+
+        // HIỆU ỨNG GÕ CHỮ (TYPING EFFECT)
+        function initTypingEffect() {
+            const words = ["Web Developer", "UI/UX Designer", "Full-stack Engineer", "Freelancer"];
+            let i = 0;
+            let timer;
+            const targetEl = document.getElementById("typing-text");
+
+            function typingEffect() {
+                let word = words[i].split("");
+                var loopTyping = function() {
+                    if (word.length > 0) {
+                        targetEl.innerHTML += word.shift();
+                    } else {
+                        setTimeout(deletingEffect, 2000);
+                        return false;
+                    }
+                    timer = setTimeout(loopTyping, 100);
+                };
+                loopTyping();
+            }
+
+            function deletingEffect() {
+                let word = words[i].split("");
+                var loopDeleting = function() {
+                    if (word.length > 0) {
+                        word.pop();
+                        targetEl.innerHTML = word.join("");
+                    } else {
+                        if (words.length > (i + 1)) {
+                            i++;
+                        } else {
+                            i = 0;
+                        }
+                        setTimeout(typingEffect, 500);
+                        return false;
+                    }
+                    timer = setTimeout(loopDeleting, 60);
+                };
+                loopDeleting();
+            }
+
+            typingEffect();
+        }
+
+        // HỆ THỐNG HIỂN THỊ THÔNG BÁO (TOAST MESSAGE SYSTEM)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            // Định dạng kiểu thông báo
+            let typeClasses = 'bg-emerald-500 text-white';
+            let icon = 'fa-circle-check';
+            if (type === 'error') {
+                typeClasses = 'bg-red-500 text-white';
+                icon = 'fa-triangle-exclamation';
+            } else if (type === 'info') {
+                typeClasses = 'bg-blue-500 text-white';
+                icon = 'fa-circle-info';
+            }
+
+            toast.className = `${typeClasses} px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-lg"></i>
+                <span class="font-medium text-sm">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Hoạt ảnh xuất hiện mượt
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            // Tự biến mất sau 3.5 giây
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // CHUYỂN ĐỔI CHẾ ĐỘ SÁNG / TỐI (DARK/LIGHT THEME)
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+                localStorage.setItem('theme', 'light');
+                showToast("Đã chuyển sang Chế độ Sáng ☀️", "info");
+            } else {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+                localStorage.setItem('theme', 'dark');
+                showToast("Đã chuyển sang Chế độ Tối 🌙", "info");
+            }
+        }
+
+        // MENU TRÊN DI ĐỘNG (MOBILE NAVIGATION MENU)
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // BỘ LỌC DỰ ÁN (PROJECTS FILTERING SYSTEM)
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('#project-filters button');
+
+            // Cập nhật lớp active cho các nút bộ lọc
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = "px-3 py-1.5 rounded-lg font-medium bg-primary-500 text-white hover:bg-primary-600 transition-colors cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer";
+                }
+            });
+
+            // Ẩn / hiện dự án tương ứng
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => { card.style.display = 'none'; }, 200);
+                }
+            });
+        }
+
+        // CHẾ ĐỘ CHỈNH SỬA THÔNG TIN TRỰC TIẾP (LIVE EDIT MODE LOGIC)
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const elements = document.querySelectorAll('[data-cv-key]');
+            const btn = document.getElementById('btn-edit-mode');
+            const textSpan = document.getElementById('edit-text');
+            const helperBar = document.getElementById('edit-helper-bar');
+
+            if (isEditMode) {
+                // Kích hoạt chỉnh sửa trực quan
+                elements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    // Lưu dữ liệu vào localStorage ngay khi người dùng chỉnh sửa xong và thoát chuột
+                    el.addEventListener('blur', saveCurrentData);
+                });
+                
+                // Cập nhật trạng thái nút
+                btn.className = "px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium border border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/30 flex items-center gap-1.5 transition-all shadow-md";
+                textSpan.innerText = "Lưu & Thoát Sửa";
+                helperBar.classList.remove('hidden');
+                showToast("Đã kích hoạt Chế độ Sửa trực quan! Bạn có thể nhấn chuột vào chữ để chỉnh sửa.", "info");
+            } else {
+                // Tắt chế độ chỉnh sửa trực quan
+                elements.forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                    el.removeEventListener('blur', saveCurrentData);
+                });
+                
+                // Lưu trạng thái cuối cùng
+                saveCurrentData();
+                showToast("Đã lưu mọi chỉnh sửa thành công và thoát chế độ sửa CV! ✅", "success");
+            }
+        }
+
+        // LƯU DỮ LIỆU CV VÀO LOCAL STORAGE
+        function saveCurrentData() {
+            const elements = document.querySelectorAll('[data-cv-key]');
+            const dataToSave = {};
+
+            elements.forEach(el => {
+                const key = el.getAttribute('data-cv-key');
+                // Lấy HTML bên trong để giữ nguyên định dạng xuống dòng và định dạng văn bản
+                dataToSave[key] = el.innerHTML.trim();
+            });
+
+            localStorage.setItem('user-cv-data', JSON.stringify(dataToSave));
+            
+            // Đồng bộ tên hiển thị ở chân trang (Footer)
+            const footerName = document.querySelector('[data-cv-key="hero-name"]');
+            if (footerName) {
+                document.querySelector('[data-cv-key="footer-name"]').innerText = footerName.innerText;
+            }
+        }
+
+        // TẢI DỮ LIỆU CV ĐÃ LƯU
+        function loadCVData() {
+            const savedData = localStorage.getItem('user-cv-data');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                const elements = document.querySelectorAll('[data-cv-key]');
+                
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-cv-key');
+                    if (parsedData[key] !== undefined) {
+                        el.innerHTML = parsedData[key];
+                    }
+                });
+
+                // Cập nhật tên footer đồng bộ
+                if (parsedData["hero-name"]) {
+                    const cleanName = parsedData["hero-name"].replace(/<[^>]*>/g, '');
+                    document.querySelector('[data-cv-key="footer-name"]').innerText = cleanName;
+                }
+            } else {
+                // Nếu chưa có, nạp dữ liệu mặc định ban đầu
+                const elements = document.querySelectorAll('[data-cv-key]');
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-cv-key');
+                    if (defaultData[key]) {
+                        el.innerHTML = defaultData[key];
+                    }
+                });
+            }
+        }
+
+        // THAY ĐỔI URL ẢNH ĐẠI DIỆN TRỰC TIẾP
+        function changeAvatarUrl() {
+            // Sử dụng một hộp thoại nhập liệu tùy biến tối giản hoặc dấu nhắc (prompt là phương pháp tối thiểu cho ảnh của bạn)
+            const newUrl = prompt("Xin vui lòng nhập đường dẫn URL ảnh đại diện mới của bạn:", document.getElementById('profile-img').src);
+            if (newUrl !== null && newUrl.trim() !== "") {
+                document.getElementById('profile-img').src = newUrl;
+                localStorage.setItem('profile-img-url', newUrl);
+                showToast("Đã cập nhật ảnh đại diện mới thành công!", "success");
+            }
+        }
+
+        // KHÔI PHỤC DỮ LIỆU GỐC BAN ĐẦU
+        function resetDefaultData() {
+            if (confirm("Bạn có chắc chắn muốn xóa mọi thông tin bạn đã chỉnh sửa và khôi phục lại mẫu CV mặc định ban đầu không?")) {
+                localStorage.removeItem('user-cv-data');
+                localStorage.removeItem('profile-img-url');
+                
+                // Nạp lại toàn bộ dữ liệu ban đầu
+                const elements = document.querySelectorAll('[data-cv-key]');
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-cv-key');
+                    if (defaultData[key]) {
+                        el.innerHTML = defaultData[key];
+                    }
+                });
+
+                document.getElementById('profile-img').src = "https://placehold.co/400x400/0ea5e9/ffffff?text=Avatar+400x400";
+                
+                // Thoát chế độ sửa nếu đang bật
+                if (isEditMode) {
+                    toggleEditMode();
+                }
+
+                showToast("Đã khôi phục hoàn toàn dữ liệu mẫu CV ban đầu thành công!", "info");
+            }
+        }
+
+        // XỬ LÝ GỬI FORM LIÊN HỆ GIẢ LẬP
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Mô phỏng quá trình gửi và hiện thông báo bằng hệ thống Toast
+            showToast(`Cảm ơn bạn, ${name}! Tin nhắn đã được gửi đi thành công. Tôi sẽ phản hồi lại bạn tại địa chỉ ${email} sớm nhất có thể.`, 'success');
+            
+            // Làm sạch Form sau khi gửi thành công
+            document.getElementById('contact-form').reset();
+        }
+
+        // XUẤT TRANG WEB THÀNH PDF (VỚI CSS TỐI ƯU HÓA IN ẤN)
+        function exportToPDF() {
+            // Tắt chế độ sửa trước khi in để bản in đạt thẩm mỹ tối đa
+            if (isEditMode) {
+                toggleEditMode();
+            }
+            
+            showToast("Bản in đang được định dạng lại chuẩn A4... Vui lòng chọn định dạng 'Lưu dưới dạng PDF' ở hộp thoại in tiếp theo.", "info");
+            
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
